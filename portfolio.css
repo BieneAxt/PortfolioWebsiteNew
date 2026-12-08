@@ -1,0 +1,85 @@
+/* Responsive refinements for the original portfolio home page. */
+.portfolio-home [hidden] { display: none !important; }
+.portfolio-home header { padding: 11px 8px; }
+.portfolio-home nav { width: min(617px, 100%); padding: 4px; }
+.portfolio-home .nav-inner {
+    min-height: 53px;
+    flex-wrap: nowrap;
+    gap: clamp(5px, 1.4vw, 14px);
+    padding: 5px clamp(6px, 1.5vw, 14px);
+}
+.portfolio-home .logo { order: 0; font-size: clamp(1.05rem, 3vw, 1.5rem); text-decoration: none; }
+.portfolio-home .nav-container { order: 0; flex: 1 1 auto; gap: clamp(3px, 1.25vw, 15px); margin: 0; }
+.portfolio-home .nav-link {
+    padding: 5px clamp(4px, 1.3vw, 15px);
+    border-radius: 999px;
+    font-size: clamp(.74rem, 2.45vw, 1.125rem);
+}
+.portfolio-home .nav-link[aria-current="location"] {
+    color: #fff;
+    background: #454967;
+    box-shadow: 0 0 13px #7989e547;
+}
+html.light .portfolio-home .nav-link[aria-current="location"] { color: #323765; background: #dce0f9; }
+.portfolio-home .toggle-group { order: 0; gap: clamp(4px, 1.4vw, 20px); flex-shrink: 0; }
+.portfolio-home .lang-toggle { padding: 4px clamp(5px, 1.18vw, 13px); font-size: clamp(.72rem, 2vw, .88rem); }
+.portfolio-home .theme-toggle { padding: 0; width: clamp(23px, 5vw, 34px); }
+.portfolio-home .theme-toggle img { width: 100%; max-height: 28px; }
+.portfolio-home .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 92px 20px clamp(95px, 13vw, 126px);
+}
+.portfolio-home .hero-content { width: min(100%, 800px); }
+.portfolio-home .hero-content h1 { font-size: clamp(2.35rem, 5.2vw, 4rem); line-height: 1.14; }
+.portfolio-home .hero-content p { font-size: clamp(1rem, 2.4vw, 1.5rem); overflow-wrap: break-word; }
+.portfolio-home .cta-button {
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+    padding: 12px clamp(18px, 3.2vw, 28px);
+    font-size: 1rem;
+    line-height: 1.45;
+}
+.portfolio-home .projects, .portfolio-home .contact { scroll-margin-top: 77px; }
+.portfolio-home .projects { width: min(1200px, 100%); padding-inline: clamp(12px, 3vw, 20px); }
+.portfolio-home .projects-grid {
+    max-width: none;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: clamp(12px, 2.5vw, 26px);
+}
+.portfolio-home .project-card-wrapper { min-width: 0; display: flex; flex-direction: column; }
+.portfolio-home .project-card-wrapper:hover { transform: none; box-shadow: none; }
+.portfolio-home .project-card { flex: 1; text-align: left; }
+.portfolio-home .project-image { height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.portfolio-home .project-content { padding: clamp(14px, 2.6vw, 23px); }
+.portfolio-home .project-content h4 { overflow-wrap: anywhere; }
+.portfolio-home .portfolio-project-action {
+    display: block;
+    margin-top: auto;
+    padding-top: 14px;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 700;
+}
+.portfolio-home a.portfolio-project-action:hover { text-decoration: underline; }
+.portfolio-home .project-card-wrapper > .portfolio-project-action { padding: 8px 14px; }
+.portfolio-home .contact-form-box { max-width: calc(100% - 24px); }
+.portfolio-home a:focus-visible, .portfolio-home button:focus-visible { outline: 2px solid #939fff; outline-offset: 3px; }
+
+.acknowledgement { width: min(740px, calc(100% - 32px)); margin: 5rem auto; }
+.acknowledgement h1 { margin-bottom: 20px; font-size: clamp(2rem, 6vw, 4rem); line-height: 1.12; color: #222; }
+.acknowledgement a { color: #323765; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .portfolio-home .hero, .portfolio-home .projects, .portfolio-home .contact { animation: none; }
+}
+.portfolio-home .contact-email {
+    display: block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    font-size: clamp(.85rem, 3.5vw, 1.15rem);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}

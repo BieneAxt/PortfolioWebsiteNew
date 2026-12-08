@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de" class="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -7,7 +7,9 @@
     <title>Portfolio</title>
     <link rel="icon" href="images/index/Favicon.png" type="image/x-icon">
     <link rel="stylesheet" href="index.css">
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/build.min.js"></script>
+    <link rel="stylesheet" href="portfolio.css">
+    <script defer src="js/portfolio.js"></script>
+
     <style>
         @keyframes slideDownFade {
             from {
@@ -47,25 +49,25 @@
     </style>
 </head>
 
-<body>
+<body class="portfolio-home">
     <header>
-        <nav>
+        <nav aria-label="Hauptnavigation">
             <div class="nav-inner">
-                <div class="logo">LF</div>
+                <a class="logo" href="#hero" aria-label="Leonidas Flaounas">LF</a>
                 <div class="nav-container">
                     <div class="nav-item">
-                        <a href="#hero" class="nav-btn nav-link" data-i18n="nav.home">Home</a>
+                        <a href="#hero" class="nav-btn nav-link" aria-current="location" data-i18n="nav.home">Startseite</a>
                     </div>
                     <div class="nav-item">
-                        <a href="#projects" class="nav-btn nav-link" data-i18n="nav.projects">Projects</a>
+                        <a href="#projects" class="nav-btn nav-link" data-i18n="nav.projects">Projekte</a>
                     </div>
                     <div class="nav-item">
-                        <a href="#contact" class="nav-btn nav-link" data-i18n="nav.contact">Contact</a>
+                        <a href="#contact" class="nav-btn nav-link" data-i18n="nav.contact">Kontakt</a>
                     </div>
                 </div>
                 <div class="toggle-group">
-                    <button class="lang-toggle" id="langToggle">EN</button>
-                    <button class="theme-toggle" id="themeToggle">
+                    <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch to English">DE</button>
+                    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Helle Ansicht aktivieren" aria-pressed="false">
                         <img class="icon-dark" src="images/index/moon-icon.svg" alt="Dark Mode">
                         <img class="icon-light" src="images/index/sun-icon.svg" alt="Light Mode">
                     </button>
@@ -89,40 +91,21 @@
 
         <div class="project-filter-tag">
             <div class="filter-inner">
-                <button class="filter-btn" data-i18n="projects.school">Schulprojekte</button>
-                <button class="filter-btn active" data-i18n="projects.personal">Eigene Projekte</button>
+                <button class="filter-btn" type="button" aria-controls="school-projects" aria-pressed="false" data-i18n="projects.school">Schulprojekte</button>
+                <button class="filter-btn active" type="button" aria-controls="personal-projects" aria-pressed="true" data-i18n="projects.personal">Eigene Projekte</button>
             </div>
         </div>
 
-        <div class="projects-category hidden">
+        <div class="projects-category" id="school-projects" hidden>
             <h3 class="category-title" data-i18n="projects.school">Schulprojekte</h3>
             <div class="projects-grid">
                 <div class="project-card-wrapper">
-                    <a href="projects/projectsites/betriebspraktikum.html" class="project-card-link">
-                        <div class="project-card">
-                            <img class="project-image" src="images/projects/schulprojekte/Blazor/Blazor3Homepage.png"
-                                alt="Schulprojekt 1">
-                            <div class="project-content">
-                                <span class="project-badge school" data-i18n="projects.badge.school">Schule</span>
-                                <h4 data-i18n="projects.school1.title">Schulprojekt 1</h4>
-                                <p data-i18n="projects.school1.desc">Beschreibung des Schulprojekts 1</p>
-                                <div class="tech-tags">
-                                    <span class="tech-tag">C#</span>
-                                    <span class="tech-tag">SQL</span>
-                                    <span class="tech-tag">Blazor</span>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="project-card-wrapper">
-                    <a href="projects/projectsites/cybersecurity.html" class="project-card-link">
                         <div class="project-card">
                             <img class="project-image"
                                 src="/images/projects/schulprojekte/Cybersecurity/DS_Homepage.png" alt="Schulprojekt 2">
                             <div class="project-content">
                                 <span class="project-badge school" data-i18n="projects.badge.school">Schule</span>
-                                <h4 data-i18n="projects.school2.title">Schulprojekt 2</h4>
+                                <h4 data-i18n="projects.school2.title">Cyber Security Website</h4>
                                 <p data-i18n="projects.school2.desc">Beschreibung des Schulprojekts 2</p>
                                 <div class="tech-tags">
                                     <span class="tech-tag">JavaScript</span>
@@ -131,68 +114,60 @@
                                 </div>
                             </div>
                         </div>
-                    </a>
+                        <a class="portfolio-project-action" href="projects/projectsites/cybersecurity.html" data-i18n="projects.details">Projekt ansehen ↗</a>
                 </div>
                 <div class="project-card-wrapper">
-                    <a href="projects/projectsites/PWGenerator.html" class="project-card-link">
                         <div class="project-card">
                             <img class="project-image"
                                 src="/images/projects/schulprojekte/PWGenerator/PasswortGenPreview.png"
                                 alt="Schulprojekt 3">
                             <div class="project-content">
                                 <span class="project-badge school" data-i18n="projects.badge.school">Schule</span>
-                                <h4 data-i18n="projects.school3.title">Schulprojekt 3</h4>
+                                <h4 data-i18n="projects.school3.title">PWGenerator</h4>
                                 <p data-i18n="projects.school3.desc">Beschreibung des Schulprojekts 3</p>
                                 <div class="tech-tags">
                                     <span class="tech-tag">C#</span>
                                 </div>
                             </div>
                         </div>
-                    </a>
+                        <a class="portfolio-project-action" href="projects/projectsites/PWGenerator.html" data-i18n="projects.details">Projekt ansehen ↗</a>
                 </div>
             </div>
         </div>
 
-        <div class="projects-category">
+        <div class="projects-category" id="personal-projects">
             <h3 class="category-title" data-i18n="projects.personal">Eigene Projekte</h3>
             <div class="projects-grid">
-                <div class="project-card-wrapper">
-                    <a href="projects/projectsites/floorfrenzy.html" class="project-card-link">
-                        <div class="project-card">
-                            <img class="project-image" src="images/projects/eigeneprojekte/FloorFrenzy/FloorFrenzy.png"
-                                alt="Floor Frenzy">
-                            <div class="project-content">
-                                <span class="project-badge personal" data-i18n="projects.badge.personal">Privat</span>
-                                <h4 data-i18n="projects.personal1.title">Floor Frenzy</h4>
-                                <p data-i18n="projects.personal1.desc">Ein Multiplayer-Spiel auf Roblox, bei dem Spieler
-                                    auf einer zerfallenden Plattform überleben müssen.</p>
-                                <div class="tech-tags">
-                                    <span class="tech-tag">Blender</span>
-                                    <span class="tech-tag">Lua</span>
-                                </div>
-                            </div>
+                <article class="project-card-wrapper">
+                    <div class="project-card">
+                        <img class="project-image" src="images/portfolio/sift.webp" alt="" loading="lazy">
+                        <div class="project-content">
+                            <h4>Sift</h4>
+                            <p data-i18n="projects.personal1.desc">In der Sandgrube nach Lucky Stones suchen und sie mit der Spitzhacke aufschlagen.</p>
+                            <p class="portfolio-project-action" data-i18n="projects.development">In Entwicklung</p>
                         </div>
-                    </a>
-                </div>
-                <div class="project-card-wrapper">
-                    <a href="projects/projectsites/slaptower.html" class="project-card-link">
-                        <div class="project-card">
-                            <img class="project-image" src="images/projects/eigeneprojekte/ChristmasTowerIcon.png"
-                                alt="Christmas Slap Tower">
-                            <div class="project-content">
-                                <span class="project-badge personal" data-i18n="projects.badge.personal">Privat</span>
-                                <h4 data-i18n="projects.personal2.title">Christmas Slap Tower</h4>
-                                <p data-i18n="projects.personal2.desc">Ein weihnachtliches Jump-&-Run-Spiel, bei dem
-                                    Spieler einen Turm erklimmen und vor Handschulag-Attacken ausweichen.</p>
-                                <div class="tech-tags">
-                                    <span class="tech-tag">Blender</span>
-                                    <span class="tech-tag">Lua</span>
-                                </div>
-                            </div>
+                    </div>
+                </article>
+                <article class="project-card-wrapper">
+                    <div class="project-card">
+                        <img class="project-image" src="images/portfolio/hex-battles.webp" alt="" loading="lazy">
+                        <div class="project-content">
+                            <h4>Hex Battles</h4>
+                            <p data-i18n="projects.personal2.desc">Eine Multiplayer-Arena mit Kacheln, die nach dem Betreten verschwinden.</p>
+                            <a class="portfolio-project-action" href="https://www.roblox.com/games/89094904156956/Hex-Battles" data-i18n="projects.play">Auf Roblox ansehen ↗</a>
                         </div>
-                    </a>
-                </div>
-
+                    </div>
+                </article>
+                <article class="project-card-wrapper">
+                    <div class="project-card">
+                        <img class="project-image" src="images/portfolio/sticky-hand.webp" alt="" loading="lazy">
+                        <div class="project-content">
+                            <h4>Sticky Hand for Eggs</h4>
+                            <p data-i18n="projects.personal3.desc">Mit einer Sticky Hand Eggs schnappen und daraus Pets ausbrüten.</p>
+                            <a class="portfolio-project-action" href="https://www.roblox.com/games/122985672680673/Sticky-Hand-for-Eggs" data-i18n="projects.play">Auf Roblox ansehen ↗</a>
+                        </div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
@@ -200,30 +175,32 @@
         <div class="contact-form-box">
             <div class="contact-form-inner">
                 <p class="section-title" data-i18n="contact.title">Kontakt</p>
-                <form class="contact-form" id="contactForm" name="contact">
+                <form class="contact-form" id="contactForm" name="kontakt" method="post" action="/danke.html"
+                    data-netlify="true" netlify-honeypot="bot-field">
+                    <input type="hidden" name="form-name" value="kontakt">
+                    <div hidden><label>Dieses Feld leer lassen <input name="bot-field" tabindex="-1" autocomplete="off"></label></div>
                     <p class="contact-subtitle" data-i18n="contact.subtitle">Get in Touch</p>
                     <div class="form-group">
-                        <input type="text" id="name" name="from_name" placeholder="Name"
+                        <input type="text" id="name" name="name" autocomplete="name" aria-label="Name" placeholder="Name"
                             data-i18n-placeholder="contact.form.name" required>
                     </div>
                     <div class="form-group">
-                        <input type="email" id="email" name="from_email" placeholder="Email"
+                        <input type="email" id="email" name="email" autocomplete="email" aria-label="E-Mail" placeholder="Email"
                             data-i18n-placeholder="contact.form.email" required>
                     </div>
                     <div class="form-group">
-                        <input type="text" id="subject" name="subject" placeholder="Betreff"
+                        <input type="text" id="subject" name="subject" aria-label="Betreff" placeholder="Betreff"
                             data-i18n-placeholder="contact.form.subject" required>
                     </div>
                     <div class="form-group">
-                        <textarea id="message" name="message" placeholder="Nachricht"
+                        <textarea id="message" name="nachricht" aria-label="Nachricht" placeholder="Nachricht"
                             data-i18n-placeholder="contact.form.message" rows="5" required></textarea>
                     </div>
                     <button type="submit" class="submit-btn" data-i18n="contact.button">Senden</button>
-                    <div id="formMessage" style="margin-top: 15px; text-align: center; display: none;"></div>
                     <div class="contact-info">
                         <p class="contact-label" data-i18n="contact.connect">Lets Connect</p>
-                        <p class="contact-email">Leonidasflaounas@gmail.com</p>
-                        <a href="https://github.com/BieneAxt" target="_blank" class="github-btn">
+                        <a class="contact-email" href="mailto:Leonidasflaounas@gmail.com">Leonidasflaounas@gmail.com</a>
+                        <a href="https://github.com/BieneAxt" target="_blank" rel="noopener" class="github-btn">
                             <img src="images/index/Github-Icon.png" alt="GitHub" class="github-icon">
                         </a>
                     </div>
@@ -231,174 +208,5 @@
             </div>
         </div>
     </section>
-    <script>
-        // Translation Dictionary
-        const translations = {
-            de: {
-                'nav.home': 'Startseite',
-                'nav.projects': 'Projekte',
-                'nav.contact': 'Kontakt',
-                'hero.description': 'Willkommen auf meinem Portfolio! Hier präsentiere ich meine Coding-Projekte aus Leidenschaft und Schule.',
-                'hero.button': 'Projekte Ansehen',
-                'projects.title': 'Projekte',
-                'projects.school': 'Schulprojekte',
-                'projects.personal': 'Eigene Projekte',
-                'projects.badge.school': 'Schule',
-                'projects.badge.personal': 'Privat',
-                'projects.school1.title': 'Betriebspraktikum',
-                'projects.school1.desc': 'Ein Projekt zur Verwaltung von Patientendaten und Terminplanung in einer Arztpraxis.',
-                'projects.school2.title': 'Cyber Security Website',
-                'projects.school2.desc': 'Eine interaktive Website zum Erlernen von Datenschutz und Sicherheitsmaßnahmen.',
-                'projects.school3.title': 'PWGenerator',
-                'projects.school3.desc': 'Ein flexibler Passwort-Generator mit umfangreichen Konfigurationsoptionen.',
-                'projects.personal1.title': 'Floor Frenzy',
-                'projects.personal1.desc': 'Ein Multiplayer-Spiel auf Roblox, bei dem Spieler auf einer zerfallenden Plattform überleben müssen.',
-                'projects.personal2.title': 'Christmas Slap Tower',
-                'projects.personal2.desc': 'Ein weihnachtliches Jump-&-Run-Spiel, bei dem Spieler einen Turm erklimmen und vor Handschlag-Attacken ausweichen.',
-                'projects.personal3.title': 'Eigenes Projekt 3',
-                'projects.personal3.desc': 'Beschreibung des eigenen Projekts 3',
-                'contact.title': 'Kontakt',
-                'contact.subtitle': 'Schreib mir eine Nachricht',
-                'contact.form.name': 'Name',
-                'contact.form.email': 'E-Mail',
-                'contact.form.subject': 'Betreff',
-                'contact.form.message': 'Nachricht',
-                'contact.button': 'Senden',
-                'contact.connect': 'Kontaktiere mich'
-            },
-            en: {
-                'nav.home': 'Home',
-                'nav.projects': 'Projects',
-                'nav.contact': 'Contact',
-                'hero.description': 'Welcome to my portfolio! Here I showcase my coding projects from passion and school.',
-                'hero.button': 'View Projects',
-                'projects.title': 'Projects',
-                'projects.school': 'School Projects',
-                'projects.personal': 'Personal Projects',
-                'projects.badge.school': 'School',
-                'projects.badge.personal': 'Personal',
-                'projects.school1.title': 'Work Experience',
-                'projects.school1.desc': 'A project for managing patient data and scheduling appointments in a medical practice.',
-                'projects.school2.title': 'Cyber Security Website',
-                'projects.school2.desc': 'An interactive website for learning about data protection and security measures.',
-                'projects.school3.title': 'PWGenerator',
-                'projects.school3.desc': 'A flexible password generator with comprehensive configuration options.',
-                'projects.personal1.title': 'Floor Frenzy',
-                'projects.personal1.desc': 'A multiplayer game on Roblox where players must survive on a crumbling platform.',
-                'projects.personal2.title': 'Christmas Slap Tower',
-                'projects.personal2.desc': 'A Christmas-themed jump & run game where players climb a tower while avoiding slap attacks.',
-                'projects.personal3.title': 'Personal Project 3',
-                'projects.personal3.desc': 'Description of personal project 3',
-                'contact.title': 'Contact',
-                'contact.subtitle': 'Get in Touch',
-                'contact.form.name': 'Name',
-                'contact.form.email': 'Email',
-                'contact.form.message': 'Message',
-                'contact.form.subject': 'Subject',
-                'contact.button': 'Send',
-                'contact.connect': 'Let\'s Connect'
-            }
-        };
-
-        // Translate function
-        function translatePage(lang) {
-            // Translate text content
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                el.textContent = translations[lang][key] || key;
-            });
-
-            // Translate placeholders
-            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                const key = el.getAttribute('data-i18n-placeholder');
-                el.placeholder = translations[lang][key] || key;
-            });
-        }
-
-        (function () {
-            const toggle = document.getElementById('themeToggle');
-            const html = document.documentElement;
-            const iconDark = toggle.querySelector('.icon-dark');
-            const iconLight = toggle.querySelector('.icon-light');
-
-            if (!toggle) return; // safety
-
-            // apply saved theme or default to dark
-            const saved = localStorage.getItem('theme');
-            const theme = saved === 'light' ? 'light' : 'dark';
-            html.classList.add(theme);
-            updateIcons(theme);
-
-            toggle.addEventListener('click', () => {
-                const isDark = html.classList.contains('dark');
-                html.classList.toggle('dark', !isDark);
-                html.classList.toggle('light', isDark);
-                const newTheme = isDark ? 'light' : 'dark';
-                localStorage.setItem('theme', newTheme);
-                updateIcons(newTheme);
-            });
-
-            function updateIcons(theme) {
-                if (theme === 'dark') {
-                    iconDark.style.display = 'block';
-                    iconLight.style.display = 'none';
-                } else {
-                    iconDark.style.display = 'none';
-                    iconLight.style.display = 'block';
-                }
-            }
-        })();
-
-        // Project Filter
-        (function () {
-            const filterBtns = document.querySelectorAll('.filter-btn');
-            const categories = document.querySelectorAll('.projects-category');
-
-            filterBtns.forEach((btn, index) => {
-                btn.addEventListener('click', () => {
-                    // Update active button
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-
-                    // Show/hide categories
-                    categories.forEach((cat, catIndex) => {
-                        if (catIndex === index) {
-                            cat.classList.remove('hidden');
-                        } else {
-                            cat.classList.add('hidden');
-                        }
-                    });
-                });
-            });
-        })();
-
-        // Language Toggle
-        (function () {
-            const langToggle = document.getElementById('langToggle');
-            const savedLang = localStorage.getItem('language') || 'de';
-
-            // Set initial state
-            updateLangButton(savedLang);
-            translatePage(savedLang);
-
-            langToggle.addEventListener('click', () => {
-                const currentLang = localStorage.getItem('language') || 'de';
-                const newLang = currentLang === 'de' ? 'en' : 'de';
-                localStorage.setItem('language', newLang);
-                updateLangButton(newLang);
-                translatePage(newLang);
-            });
-
-            function updateLangButton(lang) {
-                langToggle.textContent = lang === 'de' ? 'DE' : 'EN';
-                langToggle.classList.toggle('active', lang === 'en');
-            }
-        })();
-    </script>
-
-    <!-- Contact Form Functionality -->
-    <script src="js/contact-form.js"></script>
-
 </body>
-
 </html>
